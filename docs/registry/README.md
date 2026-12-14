@@ -123,7 +123,7 @@ The web flow at https://smithery.ai/new does the same thing with a form.
 
 ### Server card
 
-After publish, Smithery scans the server for tools. Scanning hits the OAuth wall for the 28
+After publish, Smithery scans the server for tools. Scanning hits the OAuth wall for the 17
 protected tools, so Smithery will prompt for a sign-in to finish the scan. If that stalls, the
 fallback is a static card at `/.well-known/mcp/server-card.json` **on the MCP host**, i.e.
 `https://mcp.xp.tickets/.well-known/mcp/server-card.json`.

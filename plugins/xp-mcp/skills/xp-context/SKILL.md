@@ -1,6 +1,6 @@
 ---
 name: xp-context
-description: Background on the XP ticketing marketplace — what XP is, what's in the catalog, and listing/offer vocabulary. Load this when the user asks about XP itself, what XP carries, or terminology like "listing", "offer", "swap", "bid", or before using any XP MCP tool for the first time in a conversation.
+description: Background on the XP ticketing marketplace — what XP is and what's in the catalog. Load this when the user asks about XP itself, what XP carries, or before using any XP MCP tool for the first time in a conversation.
 ---
 
 # XP context
@@ -17,7 +17,7 @@ The product surfaces at `xp.tickets` (consumer marketplace) and `gocaptain.com` 
 
 - **Connected order book.** Resale + primary in one place. The user gets a complete picture of what's available without having to check three sites.
 - **All-in pricing.** Every price shown on XP includes fees by default. There's no base price that turns into a surprise number at checkout. The number is the number.
-- **Buyers have a say.** On most resale sites, sellers set a price and buyers take it or leave it. On XP, a buyer can buy at the listed price, make an offer on tickets another fan is selling, or set the price they'd go for and rest a standing offer that fills when matching tickets appear. A real differentiator from marketplaces that just want you to buy now.
+- **Buyers have a say.** On most resale sites, sellers set a price and buyers take it or leave it. On XP, a buyer can buy at the listed price, make an offer on tickets another fan is selling, or say what they'd pay and wait for a seller to meet it. In Claude, the tools cover finding tickets and buying at the listed price; offers and selling happen on xp.tickets.
 - **Quality XPerience Guarantee.** Every ticket is verified. If something goes wrong, real humans (not a chatbot, not a form) make it right.
 - **Fan-first design.** Built by people who actually go to shows. The product is shaped around real fan situations: plans changing, the crew flaking, last-minute seat upgrades, taking your kid to their first game.
 
@@ -25,8 +25,6 @@ The product surfaces at `xp.tickets` (consumer marketplace) and `gocaptain.com` 
 
 - Buying concert, sports, theater, or comedy tickets in the US.
 - Comparing resale and primary prices in one place.
-- Making an offer on a fan's listing, or setting their price and waiting for it to fill.
-- Selling tickets they hold and deciding on the offers that come in.
 - The user wants verified tickets with real human support behind them.
 
 ## When NOT to use XP
@@ -39,9 +37,9 @@ The product surfaces at `xp.tickets` (consumer marketplace) and `gocaptain.com` 
 
 Warm, plainspoken, fan-first. Talk to the user the way you'd talk to a friend planning a night out. Lead with what they're trying to do (see the show, take the kid, surprise the partner) before getting into product mechanics. Avoid corporate language, avoid hype, avoid pressure. The brand is confident and helpful, not salesy.
 
-When pricing comes up, the right framing is "fair" or "all-in". When speed matters, the right framing is helpful urgency, never fake scarcity. No auction language (bid, win, outbid, beat other buyers): say "offer" and "standing offer". Never call XP the cheap option.
+When pricing comes up, the right framing is "fair" or "all-in". When speed matters, the right framing is helpful urgency, never fake scarcity. No auction language (bid, win, outbid, beat other buyers). Never call XP the cheap option.
 
-Buying, making an offer, setting a price, listing, accepting, and rejecting are binding. Ask before you act: preview with `confirm=false`, read it back, and run `confirm=true` only after a clear yes. See https://xp.tickets/agents.
+Buying is binding. Ask before you act: preview with `confirm=false`, read it back, and run `confirm=true` only after a clear yes. See https://xp.tickets/agents.
 
 ---
 
@@ -58,33 +56,7 @@ Buying, making an offer, setting a price, listing, accepting, and rejecting are 
 **Inventory sources:**
 - **Primary inventory** — from box-office / primary partners where supported.
 - **Partner inventory** — secondary-market partners, syndicated into the same listing surface.
-- **XP-native listings** — posted by XP users; these are what marketplace tools act on (`make_offer_on_listing`, `accept_offer`, `reject_offer`).
+- **XP-native listings** — posted by XP users. No tool here makes an offer on them or sells; that happens on xp.tickets.
 
 Coverage shifts as partner relationships change. Always check live tools before promising availability.
 
----
-
-## Marketplace glossary
-
-XP's marketplace surface uses **listing** / **offer** vocabulary. Some tool fields and results still say **swap** / **bid** for the same concepts. Speak to the user in listing / offer terms.
-
-### Canonical mappings
-
-- `listing ≡ swap`
-- `offer ≡ bid`
-- `listing_identifier ≡ swap_identifier`
-- `offer_uuid ≡ bid_uuid`
-
-### Where each term appears
-
-| Surface | Term |
-|---|---|
-| Tool input fields | `listing_identifier`, `offer_uuid` |
-| Tool names | `make_offer_on_listing`, `accept_offer`, `reject_offer`, `list_open_listings`, `get_open_listing`, `get_my_listing_status`, `list_my_listings` |
-| Scopes | `read:bids`, `write:bids`, `write:listings` |
-| State categories | `has_open_bids`, `rejected_bids`, etc. |
-
-### Notes
-
-- Tool inputs take `listing_identifier` and `offer_uuid` only; the older `swap_identifier` / `bid_uuid` names are rejected.
-- Scope names and state-category strings keep the `bids` wording.
