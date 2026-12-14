@@ -1,6 +1,6 @@
 # xp-claude-plugins
 
-Search real tickets, check all-in prices, make an offer, set your price, buy, or sell — on XP, all in one Claude conversation.
+Search real tickets, check all-in prices, and buy — on XP, all in one Claude conversation.
 
 ## About XP
 
@@ -10,11 +10,11 @@ XP is the US ticket marketplace for concerts, sports, theater, and comedy. Unlik
 
 - **Connected order book.** Resale + primary in one place.
 - **All-in pricing.** Every price includes fees by default. The number is the number.
-- **Buyers have a say.** Buy at the listed price, make an offer on tickets another fan is selling, or set your price and let it fill when tickets match.
+- **Buyers have a say.** Buy at the listed price, make an offer on tickets another fan is selling, or say what you'd pay and wait for a seller to meet it. In Claude, the tools cover finding tickets and buying; offers and selling happen on xp.tickets.
 - **Quality XPerience Guarantee.** Every ticket verified; real humans (not a chatbot) resolve issues.
 - **Fan-first design.** Built by people who actually go to shows.
 
-See the `xp-context` skill for full voice guidance, catalog coverage, and marketplace glossary.
+See the `xp-context` skill for full voice guidance and catalog coverage.
 
 ## Install
 
@@ -36,9 +36,9 @@ Reload Claude Code (or run `/reload-plugins`) and the plugin is live.
 
 | | |
 |---|---|
-| **MCP server** | `https://mcp.xp.tickets/mcp` — 40 tools: browse (no sign-in), buy, make an offer, set your price, sell, account |
+| **MCP server** | `https://mcp.xp.tickets/mcp` — tools to browse (no sign-in), buy, and check your account |
 | **Skills** | `xp-context`, `xp-tickets`, `xp-ticket-verification` (auto-loaded by intent) |
-| **Slash commands** | `/xp-mcp:find-tickets`, `/xp-mcp:event-info`, `/xp-mcp:set-your-price` |
+| **Slash commands** | `/xp-mcp:find-tickets`, `/xp-mcp:event-info` |
 | **Sub-agent** | `ticket-purchase` — end-to-end ticket shopping concierge |
 
 See `plugins/xp-mcp/README.md` for tool catalog, usage examples, and troubleshooting.
@@ -54,7 +54,7 @@ plugins/
     ├── .mcp.json
     ├── README.md
     ├── skills/{xp-context,xp-tickets,xp-ticket-verification}/SKILL.md
-    ├── commands/{find-tickets,event-info,set-your-price}.md
+    ├── commands/{find-tickets,event-info}.md
     └── agents/ticket-purchase.md
 docs/
 └── registry/                 # MCP Registry server.json + publish steps
@@ -64,7 +64,7 @@ docs/
 
 ## Versioning
 
-`plugins/xp-mcp/.claude-plugin/plugin.json` declares `version` (currently `1.0.0`). Bump it on every release: the Claude plugin directory validates each commit on the tracked branch and publishes new versions by that field, and `/plugin update` picks up the bump for marketplace installs. See [plugin docs — Version resolution](https://code.claude.com/docs/en/plugin-marketplaces#version-resolution-and-release-channels).
+`plugins/xp-mcp/.claude-plugin/plugin.json` declares `version` (currently `1.1.0`). Bump it on every release: the Claude plugin directory validates each commit on the tracked branch and publishes new versions by that field, and `/plugin update` picks up the bump for marketplace installs. See [plugin docs — Version resolution](https://code.claude.com/docs/en/plugin-marketplaces#version-resolution-and-release-channels).
 
 ## Listing
 
@@ -80,9 +80,9 @@ Run from the repo root before pushing.
 
 ## Scope
 
-This plugin covers the full XP MCP surface. Browsing and price checks need no account. Buying, making an offer, setting your price, selling, and account reads require signing in to XP; the server starts that flow the first time a protected tool is called.
+This plugin covers the full XP MCP surface. Browsing and price checks need no account. Buying and account reads require signing in to XP; the server starts that flow the first time a protected tool is called.
 
-Every buy, offer, standing offer, listing, accept, and reject runs through the tool's `confirm=false` preview, is read back to the user, and only runs with `confirm=true` after an explicit yes. See https://xp.tickets/agents.
+Every buy runs through the tool's `confirm=false` preview, is read back to the user, and only runs with `confirm=true` after an explicit yes. See https://xp.tickets/agents.
 
 ## Links
 
