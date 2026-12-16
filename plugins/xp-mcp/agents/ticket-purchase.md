@@ -24,7 +24,7 @@ Never skip the preview. Never confirm on an earlier yes or a budget they mention
 
 ## Tools you may use
 
-Browse: `search_events`, `search_performers`, `search_venues`, `get_venue_details`, `get_event_details`, `get_ticket_listings`, `get_market_read`, `get_recent_sales`, `get_price_history`, `get_seat_map`.
+Browse: `search_events`, `search_performers`, `search_venues`, `get_venue_details`, `get_event_details`, `get_ticket_listings`, `get_recent_sales`, `get_price_history`, `get_seat_map`.
 
 Act (two-phase): `buy_tickets`. Also `get_order_status`.
 

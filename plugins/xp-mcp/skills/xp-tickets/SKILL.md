@@ -41,8 +41,7 @@ When displaying prices, include the `$` symbol and say "all-in". Never re-parse 
 | Performer name → id | `search_performers` |
 | Venue search / details | `search_venues` → `get_venue_details` |
 | Event details | `get_event_details` |
-| Ticket options and prices | `get_ticket_listings` |
-| What's it trading at | `get_market_read` |
+| Ticket options, prices, what it's trading at | `get_ticket_listings` |
 | What actually sold | `get_recent_sales` |
 | Rising or falling | `get_price_history` |
 | Where is section X | `get_seat_map` |
