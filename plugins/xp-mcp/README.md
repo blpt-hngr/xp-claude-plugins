@@ -60,9 +60,8 @@ Money is dollars everywhere, for example `max_price_usd`.
 | `search_performers` | Find an artist, team, or comedian |
 | `search_venues` | Find a venue by name |
 | `get_venue_details` | Venue info plus what's coming up there |
-| `get_event_details` | Full event card: venue, performers, price preview, images |
-| `get_ticket_listings` | Ticket options and all-in prices for one event |
-| `get_market_read` | Lowest all-in price per area of the building |
+| `get_event_details` | Full event card: venue, performers, images |
+| `get_ticket_listings` | The one place for prices: best all-in price per level, section and row for your party size |
 | `get_recent_sales` | What tickets actually sold for recently |
 | `get_price_history` | Daily get-in price over time |
 | `get_seat_map` | Venue seating chart (layout, not a seat view) |
