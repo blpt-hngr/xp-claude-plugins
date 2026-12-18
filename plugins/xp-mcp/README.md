@@ -59,19 +59,16 @@ Money is dollars everywhere, for example `max_price_usd`.
 | `search_events` | Find events by performer, team, venue, city, or keyword |
 | `search_performers` | Find an artist, team, or comedian |
 | `search_venues` | Find a venue by name |
-| `get_venue_details` | Venue info plus what's coming up there |
 | `get_event_details` | Full event card: venue, performers, images |
 | `get_ticket_listings` | The one place for prices: best all-in price per level, section and row for your party size |
 | `get_recent_sales` | What tickets actually sold for recently |
 | `get_seat_map` | Venue seating chart (layout, not a seat view) |
-| `check_listing` | Poll a listing's status by correlation id (advanced; needs the `X-XP-Correlation-Id` header) |
 
 ### Buy
 
 | Tool | What it does |
 |---|---|
 | `buy_tickets` | Buy listed tickets at the all-in price. Default rail is a Stripe card checkout link; preview, pay, then confirm with `checkout_session_id` |
-| `get_order_status` | Status of one order by `order_uuid` |
 | `get_my_orders` | Your recent orders and where each stands |
 
 ### Account
