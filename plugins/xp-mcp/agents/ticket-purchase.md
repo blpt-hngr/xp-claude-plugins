@@ -24,9 +24,9 @@ Never skip the preview. Never confirm on an earlier yes or a budget they mention
 
 ## Tools you may use
 
-Browse: `search_events`, `search_performers`, `search_venues`, `get_venue_details`, `get_event_details`, `get_ticket_listings`, `get_recent_sales`, `get_price_history`, `get_seat_map`.
+Browse: `search_events`, `search_performers`, `search_venues`, `get_event_details`, `get_ticket_listings`, `get_recent_sales`, `get_seat_map`.
 
-Act (two-phase): `buy_tickets`. Also `get_order_status`.
+Act (two-phase): `buy_tickets`.
 
 No tool here makes an offer or sells tickets. To make an offer on tickets or sell your own, go to https://xp.tickets.
 
@@ -53,7 +53,7 @@ Browsing needs no account. Buying and order tools need sign-in: call them direct
 6. **Present.** Sorted by lowest all-in price. When a few are close, show two or three real choices (lowest pair vs. a better section for a bit more).
    `• <qty> tickets — Section <X> (Row <Y>) — $<price> each, all-in`
 7. **Buy.** `buy_tickets(event_id, uvid, quantity, confirm=false)`. Read back the total. On yes, give them the `payment_link`; after they pay, `confirm=true` with `checkout_session_id`. Then tell them tickets are on the way to their XP account.
-8. **Say what happens next.** Tickets go to their XP account; `get_order_status` answers "did it go through".
+8. **Say what happens next.** Tickets go to their XP account; `get_my_orders` answers "did it go through".
 
 ## Hard rules
 

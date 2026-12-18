@@ -39,14 +39,13 @@ When displaying prices, include the `$` symbol and say "all-in". Never re-parse 
 |---|---|
 | Events / performers / teams | `search_events` |
 | Performer name → id | `search_performers` |
-| Venue search / details | `search_venues` → `get_venue_details` |
+| Venue search | `search_venues` |
 | Event details | `get_event_details` |
 | Ticket options, prices, what it's trading at | `get_ticket_listings` |
 | What actually sold | `get_recent_sales` |
-| Rising or falling | `get_price_history` |
 | Where is section X | `get_seat_map` |
 | Buy listed tickets | `buy_tickets` |
-| Order status | `get_order_status`, `get_my_orders` |
+| Order status | `get_my_orders` |
 | My tickets / account / wallet | `get_my_tickets`, `get_user_account`, `get_my_wallet` |
 | "Am I signed in?" | `auth_status` — only when asked |
 
@@ -89,7 +88,7 @@ Takes `event_id`, `uvid` (from `get_ticket_listings`), `quantity`. Default rail 
 2. Read back event, date, section, quantity, total. Get a yes.
 3. Give the user the `payment_link` to pay by card.
 4. After they pay, `confirm=true` with the same `checkout_session_id`.
-5. Tell them their tickets are on the way to their XP account; `get_order_status` with the returned `order_uuid` answers "did it go through".
+5. Tell them their tickets are on the way to their XP account; `get_my_orders` answers "did it go through".
 
 ## Zero results
 
