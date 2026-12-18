@@ -63,7 +63,6 @@ Money is dollars everywhere, for example `max_price_usd`.
 | `get_event_details` | Full event card: venue, performers, images |
 | `get_ticket_listings` | The one place for prices: best all-in price per level, section and row for your party size |
 | `get_recent_sales` | What tickets actually sold for recently |
-| `get_price_history` | Daily get-in price over time |
 | `get_seat_map` | Venue seating chart (layout, not a seat view) |
 | `check_listing` | Poll a listing's status by correlation id (advanced; needs the `X-XP-Correlation-Id` header) |
 

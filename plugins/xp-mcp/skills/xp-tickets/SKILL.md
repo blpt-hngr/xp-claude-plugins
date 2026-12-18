@@ -43,7 +43,6 @@ When displaying prices, include the `$` symbol and say "all-in". Never re-parse 
 | Event details | `get_event_details` |
 | Ticket options, prices, what it's trading at | `get_ticket_listings` |
 | What actually sold | `get_recent_sales` |
-| Rising or falling | `get_price_history` |
 | Where is section X | `get_seat_map` |
 | Buy listed tickets | `buy_tickets` |
 | Order status | `get_order_status`, `get_my_orders` |
